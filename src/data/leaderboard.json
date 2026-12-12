@@ -1,0 +1,267 @@
+{
+  "baseline": 0.7346938775510204,
+  "standardError": 0.05011169459381002,
+  "conclusion": "None of the ten experimental models beat a uniform six on the screening window after Benjamini-Hochberg correction. Draws 4013\u20134242 stay locked, and no draw after 4242 is available, so Generate stays a uniform shuffle. The highest screening scores were Hidden Markov at 0.826 (adjusted p 0.206) and Ensemble at 0.822 (adjusted p 0.206).",
+  "defaultGenerator": "uniform",
+  "anySurvives": false,
+  "screening": {
+    "fromDraw": 3783,
+    "toDraw": 4012,
+    "draws": 230,
+    "note": "These draws were already used to choose the forest depth and the blend weight. They are a screen for the new models, not an independent test."
+  },
+  "reserved": {
+    "fromDraw": 4013,
+    "toDraw": 4242,
+    "note": "No new model was scored on these draws. A draw after this range would be the first independent check."
+  },
+  "rows": [
+    {
+      "name": "Random Forest",
+      "role": "benchmark",
+      "hypothesis": "Initial benchmark. Fit before the reserved draws and already scored there once.",
+      "detail": "Not part of this round's multiple-testing family.",
+      "screeningMatches": 0.7217391304347827,
+      "screeningLogLoss": 0.37189235791885017,
+      "earlierMatches": 1.001453488372093,
+      "optimisticFit": true,
+      "ci95": [
+        0.623520209030915,
+        0.8199580518386503
+      ],
+      "rawP": null,
+      "adjustedP": null,
+      "survives": false,
+      "lockedTest": 0.717391304347826,
+      "lockedP": 0.6350581142662343
+    },
+    {
+      "name": "XGBoost",
+      "role": "benchmark",
+      "hypothesis": "Initial benchmark. Fit before the reserved draws and already scored there once.",
+      "detail": "Not part of this round's multiple-testing family.",
+      "screeningMatches": 0.6826086956521739,
+      "screeningLogLoss": 0.3725702873198935,
+      "earlierMatches": 1.0712209302325582,
+      "optimisticFit": true,
+      "ci95": [
+        0.5843897742483062,
+        0.7808276170560415
+      ],
+      "rawP": null,
+      "adjustedP": null,
+      "survives": false,
+      "lockedTest": 0.6782608695652174,
+      "lockedP": 0.8699478142372352
+    },
+    {
+      "name": "Ensemble benchmark",
+      "role": "benchmark",
+      "hypothesis": "Initial benchmark. Fit before the reserved draws and already scored there once.",
+      "detail": "Not part of this round's multiple-testing family.",
+      "screeningMatches": 0.7217391304347827,
+      "screeningLogLoss": 0.37189235791885017,
+      "earlierMatches": 1.001453488372093,
+      "optimisticFit": true,
+      "ci95": [
+        0.623520209030915,
+        0.8199580518386503
+      ],
+      "rawP": null,
+      "adjustedP": null,
+      "survives": false,
+      "lockedTest": 0.717391304347826,
+      "lockedP": 0.6350581142662343
+    },
+    {
+      "name": "Bayesian",
+      "role": "experiment",
+      "hypothesis": "Each number's hit count is a Beta-Binomial draw with prior mean 6/49. A number enters the six only if its posterior mean rises above the others.",
+      "detail": "Prior Beta(6, 43), updated with every earlier draw.",
+      "screeningMatches": 0.7434782608695653,
+      "screeningLogLoss": 0.3725833596541556,
+      "earlierMatches": 0.6700581395348837,
+      "optimisticFit": false,
+      "ci95": [
+        0.6452593394656976,
+        0.8416971822734329
+      ],
+      "rawP": 0.4304234982925953,
+      "adjustedP": 0.6148907118465647,
+      "survives": false,
+      "lockedTest": null,
+      "lockedP": null
+    },
+    {
+      "name": "Markov chain",
+      "role": "experiment",
+      "hypothesis": "The chance a number is drawn depends on whether it appeared in the draw before. The two rates are counted from earlier transitions only.",
+      "detail": "Separate shrunk rates after a hit and after a miss.",
+      "screeningMatches": 0.7347826086956522,
+      "screeningLogLoss": 0.37251741217049344,
+      "earlierMatches": 0.6991279069767442,
+      "optimisticFit": false,
+      "ci95": [
+        0.6365636872917845,
+        0.8330015300995198
+      ],
+      "rawP": 0.49929360627351327,
+      "adjustedP": 0.6241170078418916,
+      "survives": false,
+      "lockedTest": null,
+      "lockedP": null
+    },
+    {
+      "name": "Hidden Markov",
+      "role": "experiment",
+      "hypothesis": "Each number moves between a cold hidden state and a hot one. The states are fit before the screening window, then the filter predicts the next draw from the past only.",
+      "detail": "Two-state Bernoulli HMM, eight EM passes on draws before the screening window.",
+      "screeningMatches": 0.8260869565217391,
+      "screeningLogLoss": 0.37285787739954446,
+      "earlierMatches": 0.876453488372093,
+      "optimisticFit": true,
+      "ci95": [
+        0.7278680351178715,
+        0.9243058779256068
+      ],
+      "rawP": 0.03409210706314594,
+      "adjustedP": 0.2059570136705811,
+      "survives": false,
+      "lockedTest": null,
+      "lockedP": null
+    },
+    {
+      "name": "Mutual information",
+      "role": "experiment",
+      "hypothesis": "A number in the previous draw may carry information about a number in the next one. A pair is used only if that link survives correction across all 2,401 pairs on the fit window.",
+      "detail": "0 lagged pairs survived correction on the fit window. With none kept, every screening draw is scored as numbers 1 through 6, so the screening figure is that fixed ticket.",
+      "screeningMatches": 0.7652173913043478,
+      "screeningLogLoss": 0.3717761799434528,
+      "earlierMatches": 0.751453488372093,
+      "optimisticFit": false,
+      "ci95": [
+        0.6669984699004802,
+        0.8634363127082155
+      ],
+      "rawP": 0.27122590068033553,
+      "adjustedP": 0.4520431678005592,
+      "survives": false,
+      "lockedTest": null,
+      "lockedP": null
+    },
+    {
+      "name": "Conditional",
+      "role": "experiment",
+      "hypothesis": "The next probability is the average of the past rates that followed the six numbers just drawn, each shrunk toward 6/49.",
+      "detail": "One shrunk rate for every ordered pair of numbers.",
+      "screeningMatches": 0.7043478260869566,
+      "screeningLogLoss": 0.3722466038102535,
+      "earlierMatches": 0.748546511627907,
+      "optimisticFit": false,
+      "ci95": [
+        0.6061289046830889,
+        0.8025667474908242
+      ],
+      "rawP": 0.7275992562521619,
+      "adjustedP": 0.7275992562521619,
+      "survives": false,
+      "lockedTest": null,
+      "lockedP": null
+    },
+    {
+      "name": "Change point",
+      "role": "experiment",
+      "hypothesis": "If the later half of the record has a different frequency profile from the earlier half, later draws are predicted from the later half only.",
+      "detail": "Chi-square p-value for a midpoint shift is 0.015. The later half was used.",
+      "screeningMatches": 0.8,
+      "screeningLogLoss": 0.3731598815415588,
+      "earlierMatches": 0.8401162790697675,
+      "optimisticFit": true,
+      "ci95": [
+        0.7017810785961324,
+        0.8982189214038677
+      ],
+      "rawP": 0.09625133100091336,
+      "adjustedP": 0.32083777000304453,
+      "survives": false,
+      "lockedTest": null,
+      "lockedP": null
+    },
+    {
+      "name": "Temporal logistic",
+      "role": "experiment",
+      "hypothesis": "A number's next appearance depends on its own lags 1, 2, 3, 5 and 10, its gap, and its rate over the previous 20 draws. The penalty is fixed in advance.",
+      "detail": "L2 logistic with C = 1. The earlier column is a slice held out from that fit.",
+      "screeningMatches": 0.7695652173913043,
+      "screeningLogLoss": 0.37184450500796656,
+      "earlierMatches": 0.8115942028985508,
+      "optimisticFit": true,
+      "ci95": [
+        0.6713462959874367,
+        0.867784138795172
+      ],
+      "rawP": 0.2432544050491082,
+      "adjustedP": 0.4520431678005592,
+      "survives": false,
+      "lockedTest": null,
+      "lockedP": null
+    },
+    {
+      "name": "Regularised logistic",
+      "role": "experiment",
+      "hypothesis": "The forest's past-only features go into an L2 logistic regression. The penalty is chosen on an earlier slice of training, then the model is scored once.",
+      "detail": "Chosen C = 1 on the inner training slice.",
+      "screeningMatches": 0.7652173913043478,
+      "screeningLogLoss": 0.37187886320012886,
+      "earlierMatches": 0.8115942028985508,
+      "optimisticFit": true,
+      "ci95": [
+        0.6669984699004802,
+        0.8634363127082155
+      ],
+      "rawP": 0.27122590068033553,
+      "adjustedP": 0.4520431678005592,
+      "survives": false,
+      "lockedTest": null,
+      "lockedP": null
+    },
+    {
+      "name": "Discovered features",
+      "role": "experiment",
+      "hypothesis": "Lag indicators, a Monday flag, and the previous draw's count of hits are added to the existing features. An L1 fit on the earlier slice drops unused ones.",
+      "detail": "Kept number, rate_5.",
+      "screeningMatches": 0.717391304347826,
+      "screeningLogLoss": 0.3719060738763409,
+      "earlierMatches": 0.8768115942028986,
+      "optimisticFit": true,
+      "ci95": [
+        0.6191723829439584,
+        0.8156102257516937
+      ],
+      "rawP": 0.6350581142662343,
+      "adjustedP": 0.7056201269624824,
+      "survives": false,
+      "lockedTest": null,
+      "lockedP": null
+    },
+    {
+      "name": "Ensemble",
+      "role": "experiment",
+      "hypothesis": "Non-negative weights over the experimental probabilities minimise log loss on an earlier training slice, then stay frozen for the screening window.",
+      "detail": "Bayesian 0.00, Markov chain 0.00, Hidden Markov 0.40, Mutual information 0.00, Conditional 0.00, Change point 0.59, Temporal logistic 0.00, Regularised logistic 0.00, Discovered features 0.01",
+      "screeningMatches": 0.8217391304347826,
+      "screeningLogLoss": 0.37278684207812124,
+      "earlierMatches": 1.0,
+      "optimisticFit": true,
+      "ci95": [
+        0.723520209030915,
+        0.9199580518386503
+      ],
+      "rawP": 0.04119140273411622,
+      "adjustedP": 0.2059570136705811,
+      "survives": false,
+      "lockedTest": null,
+      "lockedP": null
+    }
+  ]
+}

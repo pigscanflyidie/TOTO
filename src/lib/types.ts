@@ -204,6 +204,34 @@ export type ComplexityRow = {
   validationMatches: number;
 };
 
+export type LeaderRow = {
+  name: string;
+  role: "benchmark" | "experiment";
+  hypothesis: string;
+  detail: string;
+  screeningMatches: number;
+  screeningLogLoss: number;
+  earlierMatches: number;
+  optimisticFit: boolean;
+  ci95: number[];
+  rawP: number | null;
+  adjustedP: number | null;
+  survives: boolean;
+  lockedTest: number | null;
+  lockedP: number | null;
+};
+
+export type Leaderboard = {
+  baseline: number;
+  standardError: number;
+  conclusion: string;
+  defaultGenerator: "uniform" | "ensemble";
+  anySurvives: boolean;
+  screening: { fromDraw: number; toDraw: number; draws: number; note: string };
+  reserved: { fromDraw: number; toDraw: number; note: string };
+  rows: LeaderRow[];
+};
+
 export type StabilityRow = {
   fromDraw: number;
   toDraw: number;
