@@ -6,7 +6,8 @@ import modelJson from "../data/model_report.json";
 import investigationJson from "../data/investigation.json";
 import leaderboardJson from "../data/leaderboard.json";
 import optimisationJson from "../data/optimisation.json";
-import type { ArchiveMeta, AuditReport, FourDDraw, Investigation, Leaderboard, ModelReport, Optimisation, TotoDraw } from "./types";
+import generatorsJson from "../data/generators.json";
+import type { ArchiveMeta, AuditReport, FourDDraw, Generators, Investigation, Leaderboard, ModelReport, Optimisation, TotoDraw } from "./types";
 
 type TotoRow = [number, string, number[], number, number, number[], number[], number];
 type FourRow = [number, string, string, string, string, string[], string[]];
@@ -20,6 +21,7 @@ export type Archive = {
   investigation: Investigation;
   leaderboard: Leaderboard;
   optimisation: Optimisation;
+  generators: Generators;
 };
 
 export function loadArchive(): Archive {
@@ -51,5 +53,6 @@ export function loadArchive(): Archive {
     investigation: investigationJson as Investigation,
     leaderboard: leaderboardJson as Leaderboard,
     optimisation: optimisationJson as unknown as Optimisation,
+    generators: generatorsJson as unknown as Generators,
   };
 }

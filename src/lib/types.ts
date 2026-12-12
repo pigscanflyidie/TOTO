@@ -204,6 +204,29 @@ export type ComplexityRow = {
   validationMatches: number;
 };
 
+export type GeneratorOption = {
+  id: string;
+  name: string;
+  version: string;
+  kind: "validated" | "experimental";
+  deterministic: boolean;
+  numbers: number[] | null;
+  source: "shuffle" | "trained-model";
+  screeningMatches: number | null;
+  logLoss: number | null;
+  adjustedP: number | null;
+  highestScreeningMatch: boolean;
+  status: string;
+};
+
+export type Generators = {
+  trainedThroughDraw: number;
+  trainedThroughDate: string;
+  reserved: { fromDraw: number; toDraw: number; scored: boolean };
+  note: string;
+  options: GeneratorOption[];
+};
+
 export type OptimisedScreen = {
   matches: number;
   ci95: number[];
