@@ -1,0 +1,35 @@
+{
+  "toto": {
+    "fromDraw": 2995,
+    "toDraw": 4242,
+    "fromDate": "2014-10-09",
+    "toDate": "2026-12-10",
+    "count": 1248,
+    "feedUpdated": "2026-12-11T15:31:15.176+08:00",
+    "next": {
+      "label": "Mon, 14 Dec 2026",
+      "time": "18:30",
+      "jackpot": 1000000
+    },
+    "sources": [
+      "https://liddat.com/lottery/toto/toto-results.csv",
+      "https://raw.githubusercontent.com/TheEverestLab/TOTO-SG-Data/main/toto/draws-all.json"
+    ]
+  },
+  "fourd": {
+    "fromDraw": 1,
+    "toDraw": 5572,
+    "fromDate": "1986-05-31",
+    "toDate": "2026-12-09",
+    "count": 5572,
+    "feedUpdated": "2026-12-09T18:50:37.172+08:00",
+    "next": {
+      "label": "Sat, 12 Dec 2026",
+      "time": "18:30"
+    },
+    "sources": [
+      "https://liddat.com/lottery/4d/4d-results.csv",
+      "https://raw.githubusercontent.com/TheEverestLab/TOTO-SG-Data/main/4d/draws-all.json"
+    ]
+  }
+}

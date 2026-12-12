@@ -1,0 +1,81 @@
+{
+  "phase": 1,
+  "icloud": "No iCloud folder named TOTO is mounted in this environment. The database was built from the public results archive already on disk (every 6-out-of-49 draw from draw 2995 on 9 October 2014). Older format files were not in that archive, so those format groups are empty.",
+  "fourdExcluded": true,
+  "formats": [
+    {
+      "format": "5/49",
+      "draws": 0,
+      "fromDraw": null,
+      "toDraw": null,
+      "fromDate": null,
+      "toDate": null,
+      "pool": 49,
+      "mainCount": 5,
+      "startsOn": "1986-05-19",
+      "endsOn": "1988-05-31"
+    },
+    {
+      "format": "6/42",
+      "draws": 0,
+      "fromDraw": null,
+      "toDraw": null,
+      "fromDate": null,
+      "toDate": null,
+      "pool": 42,
+      "mainCount": 6,
+      "startsOn": "1988-06-01",
+      "endsOn": "1997-06-30"
+    },
+    {
+      "format": "6/45",
+      "draws": 0,
+      "fromDraw": null,
+      "toDraw": null,
+      "fromDate": null,
+      "toDate": null,
+      "pool": 45,
+      "mainCount": 6,
+      "startsOn": "1997-07-01",
+      "endsOn": "2014-10-06"
+    },
+    {
+      "format": "6/49",
+      "draws": 1248,
+      "fromDraw": 2995,
+      "toDraw": 4242,
+      "fromDate": "2014-10-09",
+      "toDate": "2026-12-10",
+      "pool": 49,
+      "mainCount": 6,
+      "startsOn": "2014-10-07",
+      "endsOn": null
+    }
+  ],
+  "current": {
+    "format": "6/49",
+    "draws": 1248,
+    "fromDraw": 2995,
+    "toDraw": 4242,
+    "fromDate": "2014-10-09",
+    "toDate": "2026-12-10",
+    "pool": 49,
+    "mainCount": 6,
+    "startsOn": "2014-10-07",
+    "endsOn": null
+  },
+  "issueCount": 0,
+  "errorCount": 0,
+  "issues": [],
+  "imports": [
+    {
+      "source": "toto.json",
+      "importedAt": "2026-12-12T04:49:08+00:00",
+      "rowsRead": 1248,
+      "rowsAccepted": 1248,
+      "rowsRejected": 0
+    }
+  ],
+  "database": "data/toto.sqlite",
+  "drawCount": 1248
+}

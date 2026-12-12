@@ -1,0 +1,239 @@
+{
+  "primaryMetric": "log_loss",
+  "primaryMetricNote": "Log loss was declared before the search. Average matches and Brier score were recorded and were not used to choose or reject a configuration.",
+  "rules": {
+    "minimumLogLossGain": 0.0005,
+    "maximumOverfitGap": 0.005
+  },
+  "conclusion": "Every hidden Markov, change-point, and ensemble configuration was rejected on walk-forward log loss before the screening window was touched. None beat a flat 6/49 by the pre-set margin without an overfit gap. Draws 4013\u20134242 stay locked, and Generate stays a uniform shuffle.",
+  "defaultGenerator": "uniform",
+  "independentAdvantage": false,
+  "screening": {
+    "fromDraw": 3783,
+    "toDraw": 4012,
+    "note": "Scored only for a configuration that already passed the walk-forward rule. Not used to choose settings."
+  },
+  "reserved": {
+    "fromDraw": 4013,
+    "toDraw": 4242,
+    "note": "Not used to choose settings and not scored."
+  },
+  "sumToSix": {
+    "meanAbsoluteErrorBefore": 0.03248821322354837,
+    "meanAbsoluteErrorAfter": 5.792467954566034e-17
+  },
+  "calibration": {
+    "applied": false,
+    "note": "Not fit, because the hidden Markov model was rejected."
+  },
+  "benchmarks": [
+    {
+      "name": "Hidden Markov",
+      "publishedMatches": 0.8260869565217391,
+      "publishedLogLoss": 0.37285787739954446,
+      "recomputed": {
+        "matches": 0.8260869565217391,
+        "ci95": [
+          0.7278680351178715,
+          0.9243058779256068
+        ],
+        "logLoss": 0.3728550757848055,
+        "brier": 0.10767431433484066,
+        "draws": 230
+      },
+      "sumErrorBeforeProjection": null
+    },
+    {
+      "name": "Change point",
+      "publishedMatches": 0.8,
+      "publishedLogLoss": 0.3731598815415588,
+      "recomputed": {
+        "matches": 0.8,
+        "ci95": [
+          0.7017810785961324,
+          0.8982189214038677
+        ],
+        "logLoss": 0.3731598815415588,
+        "brier": 0.10774971630337668,
+        "draws": 230
+      },
+      "sumErrorBeforeProjection": null
+    },
+    {
+      "name": "Ensemble",
+      "publishedMatches": 0.8217391304347826,
+      "publishedLogLoss": 0.37278684207812124,
+      "recomputed": null,
+      "note": "The published ensemble score is the benchmark. Its weights are not refit."
+    }
+  ],
+  "models": [
+    {
+      "name": "Hidden Markov",
+      "status": "rejected",
+      "parameters": {
+        "states": 3,
+        "shrink": 80,
+        "sticky": 40,
+        "window": 400
+      },
+      "walkForwardLogLoss": 0.37260195803279195,
+      "inSampleLogLoss": 0.37041200169663074,
+      "gap": 0.002189956336161203,
+      "flatLogLoss": 0.37177617994345286,
+      "reason": "Walk-forward log loss did not beat a flat 6/49 by the pre-set margin.",
+      "screen": null
+    },
+    {
+      "name": "Change point",
+      "status": "rejected",
+      "parameters": {
+        "fraction": 0.4,
+        "shrink": 0.0,
+        "window": 400
+      },
+      "walkForwardLogLoss": 0.37542335053509357,
+      "inSampleLogLoss": 0.37205549658553494,
+      "gap": 0.00336785394955863,
+      "flatLogLoss": 0.37177617994345286,
+      "reason": "Walk-forward log loss did not beat a flat 6/49 by the pre-set margin.",
+      "screen": null
+    },
+    {
+      "name": "Ensemble",
+      "status": "rejected",
+      "parameters": {
+        "shrink": 1.0,
+        "weightPenalty": 1.0,
+        "weights": [
+          5.551115123125783e-17,
+          0.0,
+          1.0
+        ]
+      },
+      "walkForwardLogLoss": 0.37177617994345286,
+      "inSampleLogLoss": 0.37177617994345286,
+      "gap": 0.0,
+      "flatLogLoss": 0.37177617994345286,
+      "reason": "Walk-forward log loss did not beat a flat 6/49 by the pre-set margin.",
+      "screen": null
+    }
+  ],
+  "stability": [
+    {
+      "fromDraw": 3245,
+      "toDraw": 3424,
+      "matches": 0.7222222222222222,
+      "ci95": [
+        0.6111966996309429,
+        0.8332477448135015
+      ],
+      "logLoss": 0.3726424669563727,
+      "brier": 0.10763873800963808,
+      "draws": 180,
+      "usedForSelection": true
+    },
+    {
+      "fromDraw": 3425,
+      "toDraw": 3604,
+      "matches": 0.6888888888888889,
+      "ci95": [
+        0.5778633662976096,
+        0.7999144114801682
+      ],
+      "logLoss": 0.3725614491092112,
+      "brier": 0.10762578471548309,
+      "draws": 180,
+      "usedForSelection": true
+    },
+    {
+      "fromDraw": 3605,
+      "toDraw": 3782,
+      "matches": 0.651685393258427,
+      "ci95": [
+        0.5400378740771848,
+        0.7633329124396692
+      ],
+      "logLoss": 0.3725919933451593,
+      "brier": 0.10762603985892781,
+      "draws": 178,
+      "usedForSelection": false
+    }
+  ],
+  "changePointSensitivity": [
+    {
+      "fraction": 0.4,
+      "pValue": 4.396623846449765e-07,
+      "cutAt": 315,
+      "shiftUsed": true
+    },
+    {
+      "fraction": 0.5,
+      "pValue": 0.015319455365363102,
+      "cutAt": 394,
+      "shiftUsed": true
+    },
+    {
+      "fraction": 0.6,
+      "pValue": 0.004528666103053433,
+      "cutAt": 472,
+      "shiftUsed": true
+    }
+  ],
+  "originalChangePointP": 0.015319455365363102,
+  "searchCounts": {
+    "hiddenMarkov": 5,
+    "changePoint": 27,
+    "ensemble": 4
+  },
+  "forecast": {
+    "recordedAfterDraw": 4242,
+    "note": "Written before the next draw exists. These sixes are not the Generate button, and they have no accuracy yet.",
+    "rows": [
+      {
+        "name": "Hidden Markov benchmark",
+        "status": "recorded",
+        "numbers": [
+          28,
+          30,
+          48,
+          15,
+          46,
+          22
+        ],
+        "note": "Original two-state model, refit on every draw so far. Not a measured score."
+      },
+      {
+        "name": "Change point benchmark",
+        "status": "recorded",
+        "numbers": [
+          15,
+          28,
+          37,
+          49,
+          8,
+          22
+        ],
+        "note": "Original midpoint rule, refit on every draw so far. Not a measured score."
+      },
+      {
+        "name": "Hidden Markov optimised",
+        "status": "rejected",
+        "numbers": null,
+        "note": "Rejected before the screening window, so no six was frozen."
+      },
+      {
+        "name": "Change point optimised",
+        "status": "rejected",
+        "numbers": null,
+        "note": "Rejected before the screening window, so no six was frozen."
+      },
+      {
+        "name": "Ensemble optimised",
+        "status": "rejected",
+        "numbers": null,
+        "note": "Rejected before the screening window, so no six was frozen."
+      }
+    ]
+  }
+}

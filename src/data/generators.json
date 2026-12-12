@@ -1,0 +1,168 @@
+{
+  "trainedThroughDraw": 4242,
+  "trainedThroughDate": "2026-12-10",
+  "reserved": {
+    "fromDraw": 4013,
+    "toDraw": 4242,
+    "scored": false
+  },
+  "note": "Experimental sixes come from the trained models. Uniform random stays the validated baseline and is a fresh shuffle. Draws 4013\u20134242 were not used to choose settings and are not a score.",
+  "originalEnsembleWeights": [
+    0.0,
+    0.0,
+    0.4039480834389458,
+    0.0,
+    0.0,
+    0.5854553668581327,
+    5.421010862427522e-17,
+    4.336808689942018e-17,
+    0.010596549702921492
+  ],
+  "optimisedEnsembleWeights": [
+    5.551115123125783e-17,
+    0.0,
+    1.0
+  ],
+  "options": [
+    {
+      "id": "uniform",
+      "name": "Uniform random",
+      "version": "baseline",
+      "kind": "validated",
+      "deterministic": false,
+      "numbers": null,
+      "source": "shuffle",
+      "screeningMatches": 0.7346938775510204,
+      "logLoss": null,
+      "adjustedP": null,
+      "highestScreeningMatch": false,
+      "status": "Validated baseline. Each click shuffles six numbers from 1 to 49. A uniform six averages 0.735 matches. This is not a claim of a better chance."
+    },
+    {
+      "id": "hmm-original",
+      "name": "Hidden Markov",
+      "version": "original",
+      "kind": "experimental",
+      "deterministic": true,
+      "numbers": [
+        28,
+        48,
+        40,
+        15,
+        46,
+        5
+      ],
+      "source": "trained-model",
+      "screeningMatches": 0.8260869565217391,
+      "logLoss": 0.37285787739954446,
+      "adjustedP": 0.2059570136705811,
+      "highestScreeningMatch": true,
+      "status": "Experimental. Highest screening match rate among the models that were scored, at 0.826. The corrected p-value is 0.206, so this is not a proven advantage and not a better winning chance. Parameters were fit before draw 3783. Later draws update only the hidden-state belief."
+    },
+    {
+      "id": "change-original",
+      "name": "Change point",
+      "version": "original",
+      "kind": "experimental",
+      "deterministic": true,
+      "numbers": [
+        5,
+        12,
+        15,
+        1,
+        44,
+        40
+      ],
+      "source": "trained-model",
+      "screeningMatches": 0.8,
+      "logLoss": 0.3731598815415588,
+      "adjustedP": 0.32083777000304453,
+      "highestScreeningMatch": false,
+      "status": "Experimental. Screening match rate 0.800, corrected p-value 0.321. Not a proven advantage. The frequency profile was fit before draw 3783 and was not refit on the reserved draws."
+    },
+    {
+      "id": "ensemble-original",
+      "name": "Ensemble",
+      "version": "original",
+      "kind": "experimental",
+      "deterministic": true,
+      "numbers": [
+        5,
+        15,
+        12,
+        40,
+        30,
+        20
+      ],
+      "source": "trained-model",
+      "screeningMatches": 0.8217391304347826,
+      "logLoss": 0.37278684207812124,
+      "adjustedP": 0.2059570136705811,
+      "highestScreeningMatch": false,
+      "status": "Experimental. Screening match rate 0.822, corrected p-value 0.206. Not a proven advantage. Weights were frozen on an earlier training slice. Member parameters were not refit on the reserved draws."
+    },
+    {
+      "id": "hmm-optimised",
+      "name": "Hidden Markov",
+      "version": "optimised",
+      "kind": "experimental",
+      "deterministic": true,
+      "numbers": [
+        5,
+        12,
+        15,
+        40,
+        1,
+        30
+      ],
+      "source": "trained-model",
+      "screeningMatches": null,
+      "logLoss": null,
+      "adjustedP": null,
+      "highestScreeningMatch": false,
+      "status": "Experimental, optimised version, kept separate from the original. Rejected on walk-forward log loss (0.37260 against 0.37178 for a flat 6/49). No screening match rate was measured. Not a proven advantage. Parameters were fit on the 400 draws before 3783."
+    },
+    {
+      "id": "change-optimised",
+      "name": "Change point",
+      "version": "optimised",
+      "kind": "experimental",
+      "deterministic": true,
+      "numbers": [
+        12,
+        1,
+        15,
+        7,
+        10,
+        27
+      ],
+      "source": "trained-model",
+      "screeningMatches": null,
+      "logLoss": null,
+      "adjustedP": null,
+      "highestScreeningMatch": false,
+      "status": "Experimental, optimised version, kept separate from the original. Rejected on walk-forward log loss (0.37542 against 0.37178 for a flat 6/49). No screening match rate was measured. The split was fit before draw 3783."
+    },
+    {
+      "id": "ensemble-optimised",
+      "name": "Ensemble",
+      "version": "optimised",
+      "kind": "experimental",
+      "deterministic": true,
+      "numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "trained-model",
+      "screeningMatches": null,
+      "logLoss": null,
+      "adjustedP": null,
+      "highestScreeningMatch": false,
+      "status": "The trained weights sit on the flat 6/49 rate, so this six is that flat distribution's stable tie-break, numbers 1 through 6. It is the model's output, not a shuffle, and it is not a validated improvement. Rejected on walk-forward log loss because it did not beat that flat rate. No screening match rate was measured."
+    }
+  ]
+}
