@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { BallRow } from "./components/Balls";
 import { formatDate, sgd } from "./lib/format";
 import { loadArchive } from "./lib/load";
+import { Advanced } from "./views/Advanced";
+import { Analytics } from "./views/Analytics";
 import { FourD } from "./views/FourD";
 import { Ledger } from "./views/Ledger";
 import { Machine } from "./views/Machine";
@@ -10,17 +12,18 @@ import { Rules } from "./views/Rules";
 
 const VIEWS = [
   ["machine", "Machine"],
+  ["analytics", "Analytics"],
+  ["advanced", "Advanced"],
   ["record", "TOTO record"],
   ["fourd", "4D record"],
-  ["ledger", "Measured learning"],
   ["rules", "Rules"],
 ] as const;
 
-type ViewId = (typeof VIEWS)[number][0];
+type ViewId = (typeof VIEWS)[number][0] | "ledger";
 
 function readHash(): ViewId {
   const hash = location.hash.replace("#", "");
-  if (hash === "record" || hash === "fourd" || hash === "ledger" || hash === "rules") return hash;
+  if (hash === "record" || hash === "fourd" || hash === "ledger" || hash === "rules" || hash === "analytics" || hash === "advanced") return hash;
   return "machine";
 }
 
@@ -59,11 +62,13 @@ export function App() {
         </div>
       </header>
       <p className="disclaimer">
-        Each draw is shuffled again. Weighting a board by past results does not change the odds. An ordinary TOTO six is 1 in
-        13,983,816 for the jackpot. This desk is not Singapore Pools and it does not sell tickets.
+        An ordinary TOTO six is 1 in 13,983,816 for the jackpot. Past draws do not change that. This desk is not Singapore
+        Pools and it does not sell tickets.
       </p>
       <main className="stage">
         {view === "machine" && <Machine archive={archive} />}
+        {view === "analytics" && <Analytics archive={archive} />}
+        {view === "advanced" && <Advanced archive={archive} />}
         {view === "record" && <Record archive={archive} />}
         {view === "fourd" && <FourD archive={archive} />}
         {view === "ledger" && <Ledger archive={archive} />}

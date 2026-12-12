@@ -25,4 +25,15 @@ npm run dev
 
 A new CSV needs `draw,date,n1,n2,n3,n4,n5,n6,additional`. Invalid rows are reported and left out. They are not replaced with generated numbers.
 
+## Models
+
+Random Forest and XGBoost score each number from draws that came before it. Tree depth and the blend weight are chosen on a validation stretch. Draws 4013–4242 were held out of that choice.
+
+On those 230 draws the ensemble averaged 0.717 matches. A uniform six averages 0.735. It does not beat random guessing. The main page has one Generate button. The sliders are under Advanced. The test figures are under Analytics.
+
+```bash
+python3 -m pip install -r research/requirements.txt
+python3 -m research.train_models
+```
+
 Draw Desk does not sell tickets and is not Singapore Pools.

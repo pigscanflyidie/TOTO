@@ -34,6 +34,83 @@ export type AuditFormat = {
   toDate: string | null;
 };
 
+export type MatchSummary = {
+  draws: number;
+  meanMatches: number;
+  ci95: number[];
+  standardError: number;
+  pBetterThanRandom: number;
+  beatsRandom: boolean;
+  histogram: number[];
+};
+
+export type ModelMetrics = MatchSummary & { logLoss: number };
+
+export type ModelReport = {
+  libraries: { scikitLearn: string; xgboost: string };
+  features: string[];
+  split: {
+    train: DrawSpan;
+    validation: DrawSpan;
+    test: DrawSpan;
+  };
+  chosen: {
+    randomForestDepth: number;
+    xgboostDepth: number;
+    trees: number;
+    randomForestWeight: number;
+    xgboostWeight: number;
+    selection: string;
+  };
+  baseline: {
+    expectedMatches: number;
+    logLoss: number;
+    histogram: number[];
+    note: string;
+  };
+  holdout: {
+    train: ModelTrio;
+    validation: ModelTrio;
+    test: ModelTrio;
+  };
+  primary: ModelMetrics & { model: string; sentence: string };
+  importance: { randomForest: FeatureShare[]; xgboost: FeatureShare[] };
+  calibration: { meanScore: number; observedRate: number; count: number }[];
+  xgboostLoss: { train: number[]; validation: number[] };
+  walkForward: MatchSummary & {
+    blocks: (DrawSpan & { meanMatches: number; randomForestWeight: number })[];
+    note: string;
+  };
+  synthetic: { testMeanMatches: number; pBetterThanRandom: number; note: string };
+  records: { draw: number; date: string; picks: number[]; actual: number[]; matches: number }[];
+  next: {
+    trainedThroughDraw: number;
+    trainedThroughDate: string;
+    numbers: number[];
+    scores: { number: number; randomForest: number; xgboost: number; ensemble: number }[];
+    scoreSpread: number;
+    randomForestWeight: number;
+    xgboostWeight: number;
+    note: string;
+  };
+};
+
+export type DrawSpan = {
+  fromDraw: number;
+  toDraw: number;
+  fromDate: string;
+  toDate: string;
+  draws: number;
+};
+
+export type ModelTrio = {
+  randomForest: ModelMetrics;
+  xgboost: ModelMetrics;
+  ensemble: ModelMetrics;
+};
+
+export type FeatureShare = { feature: string; share: number };
+
 export type AuditReport = {
   phase: number;
   icloud: string;
