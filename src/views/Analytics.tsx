@@ -3,6 +3,7 @@ import { BallRow } from "../components/Balls";
 import { formatDate } from "../lib/format";
 import type { Archive } from "../lib/load";
 import type { FeatureShare } from "../lib/types";
+import { Findings } from "./Findings";
 
 const LABELS: Record<string, string> = {
   number: "Which number it is",
@@ -33,6 +34,7 @@ export function Analytics({ archive }: { archive: Archive }) {
         <p className={model.primary.beatsRandom ? "verdict" : "verdict bad"}>{model.primary.sentence}</p>
         <p className="lede">{model.chosen.selection}</p>
       </article>
+      <Findings archive={archive} />
 
       <div className="statrow">
         <Stat label="Ensemble on the test" value={model.primary.meanMatches.toFixed(3)} detail={`${model.primary.draws} draws`} />

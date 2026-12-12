@@ -1,0 +1,501 @@
+{
+  "advantageFound": false,
+  "defaultGenerator": "uniform",
+  "simulations": 500,
+  "conclusion": "After correction for the eight pre-specified tests, the strongest spectral peak still exceeds a fair shuffle. It is a 2-draw cycle in number 33, in the same rhythm as Monday and Thursday. That description was not turned into a ticket, and it was not tested on the reserved draws. The models still do not beat a uniform six, so Generate shuffles six numbers uniformly.",
+  "reserved": {
+    "fromDraw": 4013,
+    "toDraw": 4242,
+    "fromDate": "2024-09-30",
+    "toDate": "2026-12-10",
+    "draws": 230,
+    "note": "These draws were scored once, when the models were first reported. This round does not fit, tune, or select anything on them."
+  },
+  "patterns": {
+    "draws": 1248,
+    "family": [
+      {
+        "name": "Number frequencies",
+        "rawP": 0.7564870259481038,
+        "adjustedP": 1.0,
+        "survives": false
+      },
+      {
+        "name": "Lag-1 autocorrelation",
+        "rawP": 0.5329341317365269,
+        "adjustedP": 1.0,
+        "survives": false
+      },
+      {
+        "name": "Strongest spectral peak",
+        "rawP": 0.0007498125468632841,
+        "adjustedP": 0.005998500374906273,
+        "survives": true
+      },
+      {
+        "name": "Most unusual pair",
+        "rawP": 1.0,
+        "adjustedP": 1.0,
+        "survives": false
+      },
+      {
+        "name": "Most unusual triplet",
+        "rawP": 1.0,
+        "adjustedP": 1.0,
+        "survives": false
+      },
+      {
+        "name": "Frequency entropy",
+        "rawP": 0.7425149700598802,
+        "adjustedP": 1.0,
+        "survives": false
+      },
+      {
+        "name": "Sum lag-1 autocorrelation",
+        "rawP": 0.564870259481038,
+        "adjustedP": 1.0,
+        "survives": false
+      },
+      {
+        "name": "Odd-count distribution",
+        "rawP": 0.21956087824351297,
+        "adjustedP": 0.8782435129740519,
+        "survives": false
+      }
+    ],
+    "anySurvives": true,
+    "pairs": [
+      {
+        "numbers": [
+          5,
+          49
+        ],
+        "count": 31,
+        "expected": 15.918367346938776,
+        "rawP": 0.00095411702828331,
+        "bonferroniP": 1.0
+      },
+      {
+        "numbers": [
+          2,
+          15
+        ],
+        "count": 31,
+        "expected": 15.918367346938776,
+        "rawP": 0.00095411702828331,
+        "bonferroniP": 1.0
+      },
+      {
+        "numbers": [
+          27,
+          45
+        ],
+        "count": 5,
+        "expected": 15.918367346938776,
+        "rawP": 0.0027900448955937227,
+        "bonferroniP": 1.0
+      },
+      {
+        "numbers": [
+          8,
+          17
+        ],
+        "count": 29,
+        "expected": 15.918367346938776,
+        "rawP": 0.0038011327628372613,
+        "bonferroniP": 1.0
+      },
+      {
+        "numbers": [
+          22,
+          36
+        ],
+        "count": 28,
+        "expected": 15.918367346938776,
+        "rawP": 0.007235963051651805,
+        "bonferroniP": 1.0
+      }
+    ],
+    "pairExpected": 15.918367346938776,
+    "triplets": [
+      {
+        "numbers": [
+          6,
+          18,
+          35
+        ],
+        "count": 8,
+        "expected": 1.3547546678245768,
+        "rawP": 0.00016783969572615855,
+        "bonferroniP": 1.0
+      },
+      {
+        "numbers": [
+          1,
+          15,
+          42
+        ],
+        "count": 7,
+        "expected": 1.3547546678245768,
+        "rawP": 0.0010168702910576608,
+        "bonferroniP": 1.0
+      },
+      {
+        "numbers": [
+          6,
+          40,
+          43
+        ],
+        "count": 7,
+        "expected": 1.3547546678245768,
+        "rawP": 0.0010168702910576608,
+        "bonferroniP": 1.0
+      },
+      {
+        "numbers": [
+          6,
+          8,
+          37
+        ],
+        "count": 7,
+        "expected": 1.3547546678245768,
+        "rawP": 0.0010168702910576608,
+        "bonferroniP": 1.0
+      },
+      {
+        "numbers": [
+          14,
+          25,
+          28
+        ],
+        "count": 7,
+        "expected": 1.3547546678245768,
+        "rawP": 0.0010168702910576608,
+        "bonferroniP": 1.0
+      }
+    ],
+    "tripletExpected": 1.3547546678245768,
+    "frequencyChiSquare": {
+      "statistic": 37.36084401709401,
+      "analyticP": 0.8662687860293937,
+      "monteCarloP": 0.7564870259481038
+    },
+    "entropyBits": 5.611078690301158,
+    "uniformEntropyBits": 5.614709844115208,
+    "strongestSpectrum": {
+      "number": 33,
+      "periodDraws": 2.0,
+      "share": 0.03039978889035493,
+      "simulations": 4000,
+      "rawP": 0.0007498125468632841,
+      "mondayHits": "76 of 623 Mondays",
+      "thursdayHits": "57 of 590 Thursdays"
+    },
+    "sumLag1": 0.017630492317601904,
+    "note": "Pattern tests read the whole archive, including the reserved draws, and do not change the model. Pair and triplet p-values are Bonferroni-adjusted before they enter the family. The spectral peak was checked against 4,000 fair histories after a 500-history run left it at the edge."
+  },
+  "limitations": {
+    "leakageCheckPassed": true,
+    "matchStandardError": 0.05011169459381002,
+    "constantValidationLogLoss": 0.3717761799434528,
+    "trainMatches": 1.001453488372093,
+    "validationMatches": 0.7217391304347827,
+    "testMatches": 0.717391304347826,
+    "ablation": [
+      {
+        "feature": "all features",
+        "model": "randomForest",
+        "validationLogLoss": 0.37189235791885017,
+        "deltaLogLoss": 0.0,
+        "validationMatches": 0.7217391304347827
+      },
+      {
+        "feature": "all features",
+        "model": "xgboost",
+        "validationLogLoss": 0.3725702873198935,
+        "deltaLogLoss": 0.0,
+        "validationMatches": 0.6826086956521739
+      },
+      {
+        "feature": "without number",
+        "model": "randomForest",
+        "validationLogLoss": 0.37193662311963865,
+        "deltaLogLoss": 4.4265200788484727e-05,
+        "validationMatches": 0.7347826086956522
+      },
+      {
+        "feature": "without number",
+        "model": "xgboost",
+        "validationLogLoss": 0.37258755928426057,
+        "deltaLogLoss": 1.727196436707157e-05,
+        "validationMatches": 0.6608695652173913
+      },
+      {
+        "feature": "without rate_5",
+        "model": "randomForest",
+        "validationLogLoss": 0.37192122055436044,
+        "deltaLogLoss": 2.8862635510273904e-05,
+        "validationMatches": 0.7695652173913043
+      },
+      {
+        "feature": "without rate_5",
+        "model": "xgboost",
+        "validationLogLoss": 0.3726018077944271,
+        "deltaLogLoss": 3.1520474533586196e-05,
+        "validationMatches": 0.6565217391304348
+      },
+      {
+        "feature": "without rate_10",
+        "model": "randomForest",
+        "validationLogLoss": 0.37184436624671974,
+        "deltaLogLoss": -4.799167213043187e-05,
+        "validationMatches": 0.7217391304347827
+      },
+      {
+        "feature": "without rate_10",
+        "model": "xgboost",
+        "validationLogLoss": 0.37245858635260876,
+        "deltaLogLoss": -0.00011170096728474466,
+        "validationMatches": 0.691304347826087
+      },
+      {
+        "feature": "without rate_30",
+        "model": "randomForest",
+        "validationLogLoss": 0.37187700351013453,
+        "deltaLogLoss": -1.5354408715639867e-05,
+        "validationMatches": 0.6869565217391305
+      },
+      {
+        "feature": "without rate_30",
+        "model": "xgboost",
+        "validationLogLoss": 0.37263580419143005,
+        "deltaLogLoss": 6.551687153655283e-05,
+        "validationMatches": 0.6521739130434783
+      },
+      {
+        "feature": "without rate_50",
+        "model": "randomForest",
+        "validationLogLoss": 0.37186616319654897,
+        "deltaLogLoss": -2.6194722301198237e-05,
+        "validationMatches": 0.7
+      },
+      {
+        "feature": "without rate_50",
+        "model": "xgboost",
+        "validationLogLoss": 0.3724422289215577,
+        "deltaLogLoss": -0.00012805839833579524,
+        "validationMatches": 0.7391304347826086
+      },
+      {
+        "feature": "without rate_100",
+        "model": "randomForest",
+        "validationLogLoss": 0.3719420964133383,
+        "deltaLogLoss": 4.9738494488138496e-05,
+        "validationMatches": 0.6434782608695652
+      },
+      {
+        "feature": "without rate_100",
+        "model": "xgboost",
+        "validationLogLoss": 0.3726134025611598,
+        "deltaLogLoss": 4.311524126632271e-05,
+        "validationMatches": 0.6695652173913044
+      },
+      {
+        "feature": "without rate_all",
+        "model": "randomForest",
+        "validationLogLoss": 0.3719163005567147,
+        "deltaLogLoss": 2.3942637864537986e-05,
+        "validationMatches": 0.6347826086956522
+      },
+      {
+        "feature": "without rate_all",
+        "model": "xgboost",
+        "validationLogLoss": 0.3724404699498822,
+        "deltaLogLoss": -0.0001298173700112759,
+        "validationMatches": 0.7739130434782608
+      },
+      {
+        "feature": "without gap",
+        "model": "randomForest",
+        "validationLogLoss": 0.3719055979735653,
+        "deltaLogLoss": 1.3240054715146776e-05,
+        "validationMatches": 0.7565217391304347
+      },
+      {
+        "feature": "without gap",
+        "model": "xgboost",
+        "validationLogLoss": 0.37264421341978776,
+        "deltaLogLoss": 7.392609989426147e-05,
+        "validationMatches": 0.717391304347826
+      }
+    ],
+    "windows": [
+      {
+        "trainingDraws": 100,
+        "model": "randomForest",
+        "validationLogLoss": 0.37237953800229817,
+        "validationMatches": 0.7565217391304347
+      },
+      {
+        "trainingDraws": 100,
+        "model": "xgboost",
+        "validationLogLoss": 0.3762826582233437,
+        "validationMatches": 0.7217391304347827
+      },
+      {
+        "trainingDraws": 200,
+        "model": "randomForest",
+        "validationLogLoss": 0.3724242991472367,
+        "validationMatches": 0.7
+      },
+      {
+        "trainingDraws": 200,
+        "model": "xgboost",
+        "validationLogLoss": 0.37409522777163784,
+        "validationMatches": 0.7347826086956522
+      },
+      {
+        "trainingDraws": 400,
+        "model": "randomForest",
+        "validationLogLoss": 0.3718366193417253,
+        "validationMatches": 0.7521739130434782
+      },
+      {
+        "trainingDraws": 400,
+        "model": "xgboost",
+        "validationLogLoss": 0.3725631460679667,
+        "validationMatches": 0.8043478260869565
+      },
+      {
+        "trainingDraws": 688,
+        "model": "randomForest",
+        "validationLogLoss": 0.37189235791885017,
+        "validationMatches": 0.7217391304347827
+      },
+      {
+        "trainingDraws": 688,
+        "model": "xgboost",
+        "validationLogLoss": 0.3725702873198935,
+        "validationMatches": 0.6826086956521739
+      }
+    ],
+    "complexity": [
+      {
+        "model": "randomForest",
+        "depth": 2,
+        "validationLogLoss": 0.37187138285621807,
+        "validationMatches": 0.7086956521739131
+      },
+      {
+        "model": "randomForest",
+        "depth": 4,
+        "validationLogLoss": 0.37189235791885017,
+        "validationMatches": 0.7217391304347827
+      },
+      {
+        "model": "randomForest",
+        "depth": 8,
+        "validationLogLoss": 0.37211276326891135,
+        "validationMatches": 0.7217391304347827
+      },
+      {
+        "model": "randomForest",
+        "depth": 12,
+        "validationLogLoss": 0.37237453287397515,
+        "validationMatches": 0.6869565217391305
+      },
+      {
+        "model": "xgboost",
+        "depth": 1,
+        "validationLogLoss": 0.37214632988861945,
+        "validationMatches": 0.6956521739130435
+      },
+      {
+        "model": "xgboost",
+        "depth": 2,
+        "validationLogLoss": 0.3725702873198935,
+        "validationMatches": 0.6826086956521739
+      },
+      {
+        "model": "xgboost",
+        "depth": 4,
+        "validationLogLoss": 0.37468952867925537,
+        "validationMatches": 0.7304347826086957
+      },
+      {
+        "model": "xgboost",
+        "depth": 6,
+        "validationLogLoss": 0.37778194661879416,
+        "validationMatches": 0.7
+      }
+    ],
+    "stability": [
+      {
+        "fromDraw": 3267,
+        "toDraw": 3438,
+        "fromDate": "2017-05-18",
+        "toDate": "2019-01-07",
+        "draws": 172,
+        "meanMatches": 0.7441860465116279,
+        "logLoss": 0.3720825300166116
+      },
+      {
+        "fromDraw": 3439,
+        "toDraw": 3610,
+        "fromDate": "2019-01-11",
+        "toDate": "2020-11-19",
+        "draws": 172,
+        "meanMatches": 0.7616279069767442,
+        "logLoss": 0.37168079473467
+      },
+      {
+        "fromDraw": 3611,
+        "toDraw": 3782,
+        "fromDate": "2020-11-23",
+        "toDate": "2022-07-14",
+        "draws": 172,
+        "meanMatches": 0.5988372093023255,
+        "logLoss": 0.3725071693048223
+      }
+    ],
+    "calibration": [
+      {
+        "meanScore": 0.11693061885490111,
+        "observedRate": 0.13487133984028393,
+        "count": 2254
+      },
+      {
+        "meanScore": 0.12189981369875877,
+        "observedRate": 0.11845607808340727,
+        "count": 2254
+      },
+      {
+        "meanScore": 0.12347436364388628,
+        "observedRate": 0.11135758651286602,
+        "count": 2254
+      },
+      {
+        "meanScore": 0.1252666770597239,
+        "observedRate": 0.1233362910381544,
+        "count": 2254
+      },
+      {
+        "meanScore": 0.12885311437708685,
+        "observedRate": 0.12422360248447205,
+        "count": 2254
+      }
+    ],
+    "note": "Ablation, windows, depth, calibration, and the stability blocks use only draws before the reserved test. Diagnostic refits use the same 200 trees as the published models and are compared with each other on validation. A match-rate gap smaller than the validation standard error is noise. None of these refits were scored on the reserved draws."
+  },
+  "comparison": {
+    "existingDefault": "The six highest ensemble scores.",
+    "updatedDefault": "A uniform shuffle of six numbers.",
+    "modelsRefitOnReservedDraws": false,
+    "randomForestTest": 0.717391304347826,
+    "xgboostTest": 0.6782608695652174,
+    "ensembleTest": 0.717391304347826,
+    "uniform": 0.7346938775510204,
+    "walkForward": 0.7043478260869566,
+    "synthetic": 0.7782608695652173
+  }
+}

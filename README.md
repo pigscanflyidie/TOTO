@@ -29,7 +29,7 @@ A new CSV needs `draw,date,n1,n2,n3,n4,n5,n6,additional`. Invalid rows are repor
 
 Random Forest and XGBoost score each number from draws that came before it. Tree depth and the blend weight are chosen on a validation stretch. Draws 4013–4242 were held out of that choice.
 
-On those 230 draws the ensemble averaged 0.717 matches. A uniform six averages 0.735. It does not beat random guessing. The main page has one Generate button. The sliders are under Advanced. The test figures are under Analytics.
+On those 230 draws the ensemble averaged 0.717 matches. A uniform six averages 0.735. It does not beat random guessing, so Generate shuffles six numbers uniformly. The sliders are under Advanced. Analytics holds the test figures and the later checks: of eight pre-specified pattern tests, only a 2-draw spectral peak for number 33 remained after correction, and it was not turned into a ticket. Those 230 draws were not used to tune anything in that round.
 
 ```bash
 python3 -m pip install -r research/requirements.txt

@@ -3,7 +3,8 @@ import fourdRaw from "../data/fourd.json";
 import metaJson from "../data/meta.json";
 import auditJson from "../data/audit.json";
 import modelJson from "../data/model_report.json";
-import type { ArchiveMeta, AuditReport, FourDDraw, ModelReport, TotoDraw } from "./types";
+import investigationJson from "../data/investigation.json";
+import type { ArchiveMeta, AuditReport, FourDDraw, Investigation, ModelReport, TotoDraw } from "./types";
 
 type TotoRow = [number, string, number[], number, number, number[], number[], number];
 type FourRow = [number, string, string, string, string, string[], string[]];
@@ -14,6 +15,7 @@ export type Archive = {
   meta: ArchiveMeta;
   audit: AuditReport;
   model: ModelReport;
+  investigation: Investigation;
 };
 
 export function loadArchive(): Archive {
@@ -42,5 +44,6 @@ export function loadArchive(): Archive {
     meta: metaJson as ArchiveMeta,
     audit: auditJson as AuditReport,
     model: modelJson as ModelReport,
+    investigation: investigationJson as Investigation,
   };
 }

@@ -111,6 +111,109 @@ export type ModelTrio = {
 
 export type FeatureShare = { feature: string; share: number };
 
+export type PatternTest = {
+  name: string;
+  rawP: number;
+  adjustedP: number;
+  survives: boolean;
+};
+
+export type Investigation = {
+  advantageFound: boolean;
+  defaultGenerator: "uniform" | "ensemble";
+  conclusion: string;
+  simulations: number;
+  reserved: DrawSpan & { note: string };
+  patterns: {
+    draws: number;
+    family: PatternTest[];
+    anySurvives: boolean;
+    pairs: ComboCount[];
+    pairExpected: number;
+    triplets: ComboCount[];
+    tripletExpected: number;
+    frequencyChiSquare: { statistic: number; analyticP: number; monteCarloP: number };
+    entropyBits: number;
+    uniformEntropyBits: number;
+    strongestSpectrum: {
+      number: number;
+      periodDraws: number | null;
+      share: number;
+      simulations?: number;
+      rawP?: number;
+      mondayHits?: string;
+      thursdayHits?: string;
+    };
+    sumLag1: number;
+    note: string;
+  };
+  limitations: {
+    leakageCheckPassed: boolean;
+    matchStandardError: number;
+    constantValidationLogLoss: number;
+    trainMatches: number;
+    validationMatches: number;
+    testMatches: number;
+    ablation: AblationRow[];
+    windows: WindowRow[];
+    complexity: ComplexityRow[];
+    stability: StabilityRow[];
+    calibration: { meanScore: number; observedRate: number; count: number }[];
+    note: string;
+  };
+  comparison: {
+    existingDefault: string;
+    updatedDefault: string;
+    modelsRefitOnReservedDraws: boolean;
+    randomForestTest: number;
+    xgboostTest: number;
+    ensembleTest: number;
+    uniform: number;
+    walkForward: number;
+    synthetic: number;
+  };
+};
+
+export type ComboCount = {
+  numbers: number[];
+  count: number;
+  expected: number;
+  rawP: number;
+  bonferroniP: number;
+};
+
+export type AblationRow = {
+  feature: string;
+  model: string;
+  validationLogLoss: number;
+  deltaLogLoss: number;
+  validationMatches: number;
+};
+
+export type WindowRow = {
+  trainingDraws: number;
+  model: string;
+  validationLogLoss: number;
+  validationMatches: number;
+};
+
+export type ComplexityRow = {
+  model: string;
+  depth: number;
+  validationLogLoss: number;
+  validationMatches: number;
+};
+
+export type StabilityRow = {
+  fromDraw: number;
+  toDraw: number;
+  fromDate: string;
+  toDate: string;
+  draws: number;
+  meanMatches: number;
+  logLoss: number;
+};
+
 export type AuditReport = {
   phase: number;
   icloud: string;
