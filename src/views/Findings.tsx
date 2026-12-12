@@ -1,6 +1,7 @@
 import { formatDate } from "../lib/format";
 import type { Archive } from "../lib/load";
 import { Leaderboard } from "./Leaderboard";
+import { Optimisation } from "./Optimisation";
 
 const MODEL: Record<string, string> = {
   randomForest: "Random Forest",
@@ -14,6 +15,7 @@ export function Findings({ archive }: { archive: Archive }) {
 
   return (
     <>
+      <Optimisation archive={archive} />
       <Leaderboard archive={archive} />
       <article className="panel">
         <p className="kicker">This round</p>

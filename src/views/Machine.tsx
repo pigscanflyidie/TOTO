@@ -53,7 +53,7 @@ export function Machine({ archive }: { archive: Archive }) {
         </div>
         {numbers && <BallRow numbers={numbers} size="lg" />}
         <p className="hint">
-          The experiment leaderboard and the pattern checks are on <a href="#analytics">Analytics</a>.
+          The optimisation, the experiment leaderboard, and the pattern checks are on <a href="#analytics">Analytics</a>.
           The old sliders are under <a href="#advanced">Advanced</a>.
         </p>
       </article>

@@ -204,6 +204,53 @@ export type ComplexityRow = {
   validationMatches: number;
 };
 
+export type OptimisedScreen = {
+  matches: number;
+  ci95: number[];
+  logLoss: number;
+  brier: number;
+  draws: number;
+};
+
+export type OptimisationModel = {
+  name: string;
+  status: string;
+  parameters: Record<string, number | string | number[]>;
+  walkForwardLogLoss: number;
+  inSampleLogLoss: number;
+  gap: number;
+  flatLogLoss: number;
+  reason: string | null;
+  screen: OptimisedScreen | null;
+};
+
+export type Optimisation = {
+  primaryMetric: string;
+  primaryMetricNote: string;
+  rules: { minimumLogLossGain: number; maximumOverfitGap: number };
+  conclusion: string;
+  defaultGenerator: "uniform" | "ensemble";
+  independentAdvantage: boolean;
+  screening: { fromDraw: number; toDraw: number; note: string };
+  reserved: { fromDraw: number; toDraw: number; note: string };
+  sumToSix: { meanAbsoluteErrorBefore: number; meanAbsoluteErrorAfter: number };
+  calibration: { applied: boolean; note: string };
+  benchmarks: {
+    name: string;
+    publishedMatches: number;
+    publishedLogLoss: number;
+    recomputed: OptimisedScreen | null;
+  }[];
+  models: OptimisationModel[];
+  stability: { fromDraw: number; toDraw: number; matches: number; ci95: number[]; logLoss: number; brier: number; usedForSelection: boolean }[];
+  changePointSensitivity: { fraction: number; pValue: number; cutAt: number; shiftUsed: boolean }[];
+  forecast: {
+    recordedAfterDraw: number;
+    note: string;
+    rows: { name: string; status: string; numbers: number[] | null; note: string; probabilitySum?: number }[];
+  };
+};
+
 export type LeaderRow = {
   name: string;
   role: "benchmark" | "experiment";
