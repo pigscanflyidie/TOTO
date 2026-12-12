@@ -1,6 +1,6 @@
 # Draw Desk
 
-A Singapore TOTO desk, with a research database underneath it. The desk follows the published TOTO rules and can weight a board from the draw record. That weighting is a reading of the past, not a change in the odds.
+A Singapore TOTO desk, with a research database underneath it. The desk follows the published TOTO rules. The main page asks the trained models for six numbers. That is a ranking of past draws, not a change in the odds.
 
 ## Phase 1 — TOTO database
 
@@ -16,7 +16,7 @@ A Singapore TOTO desk, with a research database underneath it. The desk follows 
 The iCloud folder named TOTO is not available here. The 6/49 rows come from the public results archive. 4D is not imported. The June 1988 format change is published as a month, so that boundary uses 1 June.
 
 ```bash
-python3 -m unittest research.tests.test_ingest
+python3 -m unittest research.tests.test_ingest research.tests.test_features research.tests.test_report
 python3 -m research.build_db
 python3 -m research.import_csv path/to/new-results.csv
 npm install
@@ -35,5 +35,13 @@ On those 230 draws the ensemble averaged 0.717 matches. A uniform six averages 0
 python3 -m pip install -r research/requirements.txt
 python3 -m research.train_models
 ```
+
+## Single-file record
+
+`toto-record.html` is the same draw list in one page you can open in a browser. On `main` that page is still `index.html` until this branch is merged, because `index.html` here is the app shell.
+
+https://htmlpreview.github.io/?https://github.com/pigscanflyidie/TOTO/blob/main/index.html
+
+The full desk is at https://draw-desk.apps.grok.bot
 
 Draw Desk does not sell tickets and is not Singapore Pools.
